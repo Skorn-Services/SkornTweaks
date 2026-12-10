@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skorn Services | Gaming Utilities</title>
+<link rel="icon" href="logo.png" type="image/png">
+<meta name="description" content="Skorn Services: macro, aim and Windows tweak utilities built for competitive PC players.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070506; --panel:#110b0d; --panel2:#180f12; --line:rgba(255,255,255,.08);
+  --red:#ff2a3d; --red-hi:#ff6b78; --red-deep:#b3001b;
+  --text:#f4f1f1; --dim:#b3a9ab; --muted:#6f6567;
+  --head:'Chakra Petch','Segoe UI',system-ui,sans-serif;
+  --body:'Inter','Segoe UI',system-ui,sans-serif;
+  --cut:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh;
+  background-image:linear-gradient(rgba(255,42,61,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,42,61,.035) 1px,transparent 1px);
+  background-size:48px 48px}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 20% 0%,rgba(255,42,61,.16),transparent 55%),radial-gradient(ellipse at 100% 100%,rgba(179,0,27,.18),transparent 50%)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--red-hi);outline-offset:3px}
+.wrap{position:relative;max-width:1160px;margin:0 auto;padding:0 24px}
+
+/* top bar */
+header{position:sticky;top:0;z-index:20;background:rgba(7,5,6,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:28px;height:68px}
+.logo{display:flex;align-items:center;gap:12px;font-family:var(--head);font-weight:700;font-size:22px;letter-spacing:.06em}
+.mark{width:44px;height:44px;object-fit:contain;mix-blend-mode:screen}
+nav{display:flex;gap:4px;margin-left:auto}
+nav a{font-family:var(--head);font-weight:500;font-size:15px;color:var(--dim);padding:8px 14px;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+nav a:hover{color:#fff}
+nav a.on{color:#fff;border-color:var(--red)}
+.cartbtn{display:flex;align-items:center;gap:8px;font-family:var(--head);font-weight:600;padding:8px 16px;border:1px solid rgba(255,42,61,.45);clip-path:var(--cut)}
+.cartbtn b{background:var(--red);min-width:22px;height:22px;display:grid;place-items:center;font-size:13px;padding:0 6px}
+.burger{display:none;margin-left:auto;font-size:26px;padding:4px 10px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--head);font-weight:600;font-size:16px;padding:14px 28px;background:var(--red);color:#fff;clip-path:var(--cut);transition:background .2s,transform .2s}
+.btn:hover{background:var(--red-hi);transform:translateY(-2px)}
+.btn.ghost{background:transparent;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.btn.ghost:hover{background:rgba(255,255,255,.06)}
+
+/* pages */
+.page{display:none;padding:64px 0 96px}
+.page.on{display:block;animation:in .35s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h1,h2,h3{font-family:var(--head);line-height:1.08;letter-spacing:.01em}
+h1{font-size:clamp(44px,7vw,84px);font-weight:700;text-transform:uppercase}
+h2{font-size:clamp(32px,4.5vw,48px);font-weight:700;text-transform:uppercase;margin-bottom:12px}
+h3{font-size:24px;font-weight:600}
+.red{color:var(--red)}
+.lead{color:var(--dim);font-size:18px;max-width:58ch}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;padding-top:24px}
+.hero .lead{margin:24px 0 32px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.chips{display:flex;gap:22px;flex-wrap:wrap;margin-top:28px;color:var(--dim);font-size:14px}
+.chips span::before{content:"+";color:var(--red);margin-right:8px;font-weight:700}
+.ui{background:var(--panel);border:1px solid rgba(255,42,61,.3);clip-path:var(--cut);box-shadow:0 0 60px rgba(255,42,61,.12)}
+.ui-top{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);font-family:var(--head);font-size:13px;letter-spacing:.14em;color:var(--dim)}
+.ui-top i{font-style:normal;color:var(--red-hi)}
+.row{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line);font-size:15px}
+.row small{display:block;color:var(--muted);font-size:12px}
+.tog{width:44px;height:24px;background:var(--red);position:relative;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+.tog::after{content:"";position:absolute;right:4px;top:4px;width:16px;height:16px;background:#fff}
+.tog.off{background:#2a2023}.tog.off::after{right:auto;left:4px;background:var(--muted)}
+.ui-foot{padding:18px;display:flex;justify-content:space-between;font-family:var(--head);font-size:14px;color:var(--dim)}
+
+/* strip */
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);margin-top:88px;border:1px solid var(--line)}
+.strip div{background:var(--panel);padding:28px}
+.strip h3{font-size:20px;margin-bottom:8px}
+.strip p{color:var(--dim);font-size:15px}
+
+/* product cards */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+.card{background:var(--panel);border:1px solid var(--line);padding:30px;display:flex;flex-direction:column;gap:14px;position:relative;transition:border-color .2s,transform .2s}
+.card:hover{border-color:rgba(255,42,61,.55);transform:translateY(-4px)}
+.card .tag{font-family:var(--head);font-size:13px;color:var(--red-hi);letter-spacing:.12em}
+.card p{color:var(--dim);font-size:15px}
+.card ul{list-style:none;color:var(--dim);font-size:14px;display:grid;gap:8px;margin:4px 0 8px}
+.card li::before{content:"";display:inline-block;width:8px;height:8px;background:var(--red);margin-right:10px;clip-path:polygon(0 0,100% 50%,0 100%)}
+.price{font-family:var(--head);font-size:44px;font-weight:700;margin-top:auto}
+.price span{font-size:15px;color:var(--muted);font-weight:500;margin-left:6px}
+.card .btn{justify-content:center}
+
+/* about */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.split p{color:var(--dim);margin-bottom:18px}
+.pillars{display:grid;gap:14px}
+.pillars div{background:var(--panel);border-left:3px solid var(--red);padding:20px 22px}
+.pillars h3{font-size:20px;margin-bottom:4px}
+.pillars p{margin:0;font-size:15px}
+
+/* cart / generic panels */
+.panel{background:var(--panel);border:1px solid var(--line);padding:32px;margin-top:36px}
+.empty{color:var(--dim)}
+.line{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.line button{color:var(--red-hi);font-size:14px}
+.total{display:flex;justify-content:space-between;font-family:var(--head);font-size:26px;margin:22px 0}
+.note{color:var(--muted);font-size:13px;margin-top:14px}
+
+form{display:grid;gap:10px;max-width:640px}
+label{font-family:var(--head);font-size:15px;color:var(--dim);margin-top:8px}
+input[type=text],textarea{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--text);font:inherit;padding:14px 16px;clip-path:var(--cut);resize:vertical}
+input[type=text]:focus,textarea:focus{outline:none;border-color:var(--red)}
+form .btn{justify-self:start;margin-top:12px}
+.fmsg{min-height:24px;font-size:15px}
+.fmsg.ok{color:#34d399}.fmsg.err{color:var(--red-hi)}
+footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+@media(max-width:900px){
+  .hero,.split{grid-template-columns:1fr;gap:40px}
+  .grid,.strip{grid-template-columns:1fr}
+  .burger{display:block}
+  nav{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 24px}
+  nav.open{display:flex}
+  .cartbtn{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a href="#home" class="logo"><img class="mark" src="logo.png" alt="" width="44" height="44">SKORN</a>
+    <button class="burger" id="burger" aria-label="Open menu">&#9776;</button>
+    <nav id="nav">
+      <a href="#home">Home</a>
+      <a href="#products">Products</a>
+      <a href="#about">About</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+      <a href="#" class="discord" target="_blank" rel="noopener">Discord</a>
+    </nav>
+    <a href="#cart" class="cartbtn">Cart <b id="count">0</b></a>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- HOME -->
+<section class="page" id="home">
+  <div class="hero">
+    <div>
+      <h1>Built for <span class="red">players</span> who win on milliseconds.</h1>
+      <p class="lead">Skorn Services makes precision utilities for competitive PC gaming: macros, aim and input tuning, and a cleaner, faster Windows. Less delay, steadier frames, one clean interface.</p>
+      <div class="cta">
+        <a class="btn" href="#products">Shop utilities</a>
+        <a class="btn ghost discord" href="#" target="_blank" rel="noopener">Join the Discord</a>
+      </div>
+      <div class="chips"><span>Windows 10 &amp; 11</span><span>Simple setup</span><span>Community support</span></div>
+    </div>
+    <div class="ui" aria-label="Skorn interface preview">
+      <div class="ui-top"><span>SKORN CONTROL</span><i>&#9679; LIVE BUILD</i></div>
+      <div class="row"><div>Input latency profile<small>Polling and timer tuning</small></div><div class="tog"></div></div>
+      <div class="row"><div>Frametime stability<small>Power and scheduler settings</small></div><div class="tog"></div></div>
+      <div class="row"><div>Background cleanup<small>Free up system resources</small></div><div class="tog"></div></div>
+      <div class="row"><div>Visual effects<small>Reduce animation overhead</small></div><div class="tog off"></div></div>
+      <div class="ui-foot"><span>Profile: Competitive</span><span class="red">Ready</span></div>
+    </div>
+  </div>
+  <div class="strip">
+    <div><h3>Macro Utility</h3><p>Custom macros and bindings, ready to go in minutes.</p></div>
+    <div><h3>Aim Utility</h3><p>Sensitivity and mouse input profiles tuned for consistency.</p></div>
+    <div><h3>Tweaks Utility</h3><p>Windows optimization and cleanup in one place.</p></div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="page" id="products">
+  <h2>Skorn <span class="red">Suite</span></h2>
+  <p class="lead">Three utilities. One-time price, no subscription.</p>
+  <div class="grid" id="grid"></div>
+</section>
+
+<!-- ABOUT -->
+<section class="page" id="about">
+  <div class="split">
+    <div>
+      <h2>About <span class="red">Skorn</span></h2>
+      <p class="lead" style="margin-bottom:22px">Skorn Services was built by players who got tired of losing rounds to a slow PC.</p>
+      <p>We make focused utilities for competitive gamers: macro tools, aim and input profiles, and Windows tweaks that strip out what slows your system down. Everything we ship is designed to be easy to set up, easy to understand, and consistent from the first match to the last.</p>
+      <p>No bloat, no confusing menus. Just a clean interface, clear options and a community that helps when you need it.</p>
+      <a class="btn" href="#products">See the suite</a>
+    </div>
+    <div class="pillars">
+      <div><h3>Precision first</h3><p>Every setting exists to reduce delay or increase consistency.</p></div>
+      <div><h3>Simple by design</h3><p>One clean interface. Set it up once and play.</p></div>
+      <div><h3>Community backed</h3><p>Real support from the people who build and use the tools.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="page" id="reviews">
+  <h2>Player <span class="red">reviews</span></h2>
+  <div class="panel">
+    <p class="empty">No reviews posted here yet. Customer feedback is shared in our Discord.</p>
+    <p style="margin-top:20px"><a class="btn ghost discord" href="#" target="_blank" rel="noopener">Read reviews on Discord</a></p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="page" id="contact">
+  <h2>Contact <span class="red">Skorn</span></h2>
+  <p class="lead">Tell us your username and what is going wrong. Our team will get back to you fast.</p>
+  <div class="panel">
+    <form id="cform" novalidate>
+      <label for="cuser">Your username</label>
+      <input id="cuser" name="username" type="text" maxlength="60" autocomplete="off" required placeholder="Discord or Skorn username">
+      <label for="cmsg">Your problem</label>
+      <textarea id="cmsg" name="message" rows="6" maxlength="2000" required placeholder="Describe the problem in as much detail as you can"></textarea>
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none">
+      <button class="btn" type="submit" id="csend">Send message</button>
+      <p class="fmsg" id="cstatus" role="status"></p>
+    </form>
+    <p class="note">Prefer chat? <a class="discord red" href="#" target="_blank" rel="noopener">Message us on Discord</a></p>
+  </div>
+</section>
+
+<!-- CART -->
+<section class="page" id="cart">
+  <h2>Your <span class="red">cart</span></h2>
+  <div class="panel" id="cartbox"></div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap"><span>&copy; 2026 Skorn Services. All rights reserved.</span><span>Not affiliated with Microsoft or any game publisher.</span></div>
+</footer>
+
+<script>
+/* ====== EDIT THESE ====== */
+/* Paste your Formspree endpoint here (see instructions). Example: https://formspree.io/f/abcdwxyz */
+const FORM_ENDPOINT = "PASTE_FORM_ENDPOINT_HERE";
+const DISCORD_URL = "https://discord.gg/QXsHUzxbU";
+const PRODUCTS = [
+  {id:"macro", name:"Skorn Macro Utility", price:5,  tag:"MACROS",
+   desc:"Create and run custom macros and key bindings with a clean, fast interface.",
+   points:["Custom macro builder","Profile saving","Windows 10 & 11"]},
+  {id:"aim", name:"Skorn Aim Utility", price:10, tag:"INPUT",
+   desc:"Mouse sensitivity and input profiles tuned for steady, repeatable control.",
+   points:["Sensitivity profiles","Raw input tuning","Per-game presets"]},
+  {id:"tweaks", name:"Skorn Tweaks Utility", price:10, tag:"WINDOWS",
+   desc:"Optimize and clean Windows for lower delay and smoother frametimes.",
+   points:["System cleanup","Performance controls","Input-focused settings"]}
+];
+/* ======================== */
+
+let cart = [];
+try { cart = JSON.parse(localStorage.getItem("skorn-cart")) || []; } catch(e) {}
+const $ = s => document.querySelector(s);
+const save = () => { try { localStorage.setItem("skorn-cart", JSON.stringify(cart)); } catch(e) {} };
+
+document.querySelectorAll(".discord").forEach(a => a.href = DISCORD_URL);
+
+$("#grid").innerHTML = PRODUCTS.map(p => `
+  <article class="card">
+    <span class="tag">${p.tag}</span>
+    <h3>${p.name}</h3>
+    <p>${p.desc}</p>
+    <ul>${p.points.map(x => `<li>${x}</li>`).join("")}</ul>
+    <div class="price">$${p.price}<span>one-time</span></div>
+    <button class="btn" data-add="${p.id}">Add to cart</button>
+  </article>`).join("");
+
+document.addEventListener("click", e => {
+  const add = e.target.closest("[data-add]");
+  const rem = e.target.closest("[data-rem]");
+  if (add && !cart.includes(add.dataset.add)) cart.push(add.dataset.add);
+  if (add) { location.hash = "cart"; }
+  if (rem) cart = cart.filter(id => id !== rem.dataset.rem);
+  if (add || rem) { save(); render(); }
+});
+
+function render(){
+  $("#count").textContent = cart.length;
+  const items = cart.map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean);
+  const total = items.reduce((s,p) => s + p.price, 0);
+  $("#cartbox").innerHTML = items.length
+    ? items.map(p => `<div class="line"><span>${p.name}</span><span>$${p.price} <button data-rem="${p.id}" style="margin-left:14px">Remove</button></span></div>`).join("")
+      + `<div class="total"><span>Total</span><span>$${total}</span></div>
+         <a class="btn" href="${DISCORD_URL}" target="_blank" rel="noopener">Checkout on Discord</a>
+         <p class="note">Open a ticket with your cart and we will send your payment options and download.</p>`
+    : `<p class="empty">Your cart is empty.</p><p style="margin-top:20px"><a class="btn" href="#products">Browse products</a></p>`;
+}
+
+function route(){
+  const id = (location.hash.slice(1) || "home");
+  const page = document.getElementById(id) || $("#home");
+  document.querySelectorAll(".page").forEach(p => p.classList.toggle("on", p === page));
+  document.querySelectorAll("nav a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + page.id));
+  $("#nav").classList.remove("open");
+  window.scrollTo(0,0);
+}
+$("#cform").addEventListener("submit", async e => {
+  e.preventDefault();
+  const st = $("#cstatus"), btn = $("#csend");
+  const user = $("#cuser").value.trim(), msg = $("#cmsg").value.trim();
+  st.className = "fmsg";
+  if (!user || !msg) { st.classList.add("err"); st.textContent = "Please enter your username and describe your problem."; return; }
+  btn.disabled = true; st.textContent = "Sending...";
+  try {
+    const r = await fetch(FORM_ENDPOINT, { method:"POST", headers:{ "Accept":"application/json", "Content-Type":"application/json" },
+      body: JSON.stringify({ username:user, message:msg, _subject:"Skorn support: " + user }) });
+    if (!r.ok) throw new Error();
+    st.classList.add("ok"); st.textContent = "We received your message. Our team will update you very soon.";
+    e.target.reset();
+  } catch(err) {
+    st.classList.add("err"); st.textContent = "Message could not be sent. Please contact us on Discord instead.";
+  }
+  btn.disabled = false;
+});
+$("#burger").onclick = () => $("#nav").classList.toggle("open");
+window.addEventListener("hashchange", route);
+render(); route();
+</script>
+</body>
+</html>
